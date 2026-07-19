@@ -2,6 +2,8 @@ substitutions:
   device_id: "01"
   name: esp32-c3-supermini-medisana-${device_id}
   friendly_name: "Medisana Body Scale${device_id})"
+  my_name: !secret my_name
+  my_boss_name: !secret my_boss_name
 
 web_server:
 
