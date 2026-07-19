@@ -66,6 +66,11 @@ sensor:
     name: "MCU Temperature"
     update_interval: 5s
 
+  - platform: uptime
+    name: "Uptime"
+    update_interval: 60s
+    icon: mdi:clock-outline
+
 light:
   - platform: binary
     name: "Light"

@@ -11,15 +11,19 @@ esphome:
             id: led_link
             level: 0.0
         - script.execute: update_relay_led
-        - lambda: |-
-            ESP_LOGD("on_boot", "chip model = %s rev %d\n", ESP.getChipModel(), ESP.getChipRevision());
+        #- lambda: |-
+        #    ESP_LOGD("on_boot", "chip model = %s rev %d\n", ESP.getChipModel(), ESP.getChipRevision());
 
 esp32:
   board: esp32dev
+  framework:
+    type: esp-idf
 
 logger:
 #  level: VERY_VERBOSE
 #  level: DEBUG
+
+debug:
 
 api:
   encryption:
@@ -310,14 +314,32 @@ uart:
   stop_bits: 1
 
 sensor:
+  - platform: wifi_signal # Reports the WiFi signal strength/RSSI in dB
+    name: "WiFi Signal [dB]"
+    id: wifi_signal_db
+    update_interval: 60s
+    entity_category: "diagnostic"
+
+  - platform: copy # Reports the WiFi signal strength in %
+    source_id: wifi_signal_db
+    name: "WiFi Signal [%]"
+    filters:
+      - lambda: return min(max(2 * (x + 100.0), 0.0), 100.0);
+    unit_of_measurement: "Signal %"
+    entity_category: "diagnostic"
+    device_class: ""
+
+  - platform: debug
+    free:
+      name: "Heap Free"
+    block:
+      name: "Heap Max Block"
+    loop_time:
+      name: "Loop Time"
+
   - platform: internal_temperature
     name: "MCU Temperature"
     update_interval: 5s
-
-  - platform: wifi_signal
-    name: "Wifi Signal"
-    update_interval: 60s
-    icon: mdi:wifi
 
   - platform: uptime
     name: "Uptime"
