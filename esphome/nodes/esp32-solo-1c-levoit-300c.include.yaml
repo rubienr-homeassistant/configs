@@ -165,15 +165,15 @@ select:
     name: "Auto Mode"
 
 text_sensor:
-  - platform: levoit
-    levoit: levoitcore300
-    name: "MCU Version"
-    type: mcu_version
+  # - platform: levoit
+  #   levoit: levoitcore300
+  #   name: "MCU Version"
+  #   type: mcu_version
 
-  - platform: levoit
-    levoit: levoitcore300
-    name: "ESP Version"
-    type: esp_version
+  # - platform: levoit
+  #   levoit: levoitcore300
+  #   name: "ESP Version"
+  #   type: esp_version
 
   - platform: levoit
     levoit: levoitcore300
