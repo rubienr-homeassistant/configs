@@ -79,7 +79,7 @@ substitutions:
 
   run_duration_defaults: &run_duration_defaults
     min_value: 1
-    max_value: 300
+    max_value: 30
     step: 1
     initial_value: 5
 
@@ -94,12 +94,12 @@ sprinkler:
       name: "Multiplier 1-3"
       initial_value: 1
       min_value: 0.1
-      max_value: 5
+      max_value: 3
     repeat_number:
       name: "Repeat 1-3"
-      initial_value: 1
-      min_value: 1
-      max_value: 5
+      initial_value: 0
+      min_value: 0
+      max_value: 4
     # next_prev_ignore_disabled: false              # does not work
     # queue_enable_switch: "Queue Enable"           # ?
     # pump_stop_valve_delay: 1s                     # crashes
@@ -140,12 +140,12 @@ sprinkler:
       name: "Multiplier 4-5"
       initial_value: 1
       min_value: 0.1
-      max_value: 5
+      max_value: 3
     repeat_number:
       name: "Repeat 4-5"
-      initial_value: 1
-      min_value: 1
-      max_value: 5
+      initial_value: 0
+      min_value: 0
+      max_value: 4
     valve_overlap: 0s
     standby_switch: "Standby 4-5"
 
@@ -172,12 +172,12 @@ sprinkler:
       name: "Multiplier 6-8"
       initial_value: 1
       min_value: 0.1
-      max_value: 5
+      max_value: 3
     repeat_number:
       name: "Repeat 6-8"
-      initial_value: 1
-      min_value: 1
-      max_value: 5
+      initial_value: 0
+      min_value: 0
+      max_value: 4
     valve_overlap: 0s
     standby_switch: "Standby 6-8"
 
@@ -211,11 +211,11 @@ switch:
     inverted: true
   - platform: gpio
     id: pump_sw0
-    pin: GPIO4
+    pin: GPIO5
     inverted: true
   - platform: gpio
     id: pump_sw1
-    pin: GPIO5
+    pin: GPIO4
     inverted: true
   - platform: gpio
     id: pump_sw2
